@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Traffic Monitoring System</title>
+    <meta charset="UTF-8">
+</head>
+
+<body style="font-family: Arial; text-align:center; background:#f4f4f4;">
+
+    <h1>Traffic Monitoring Module</h1>
+
+    <p>Enter Traffic Density (Number of Vehicles)</p>
+
+    <input type="number" id="traffic" placeholder="Enter vehicle count">
+    <br><br>
+
+    <button onclick="checkTraffic()">Check Signal</button>
+
+    <h2 id="result"></h2>
+
+    <!-- Traffic Signal -->
+    <div style="width:80px; margin:20px auto; background:#333; padding:10px; border-radius:10px;">
+        <div id="red" style="width:50px; height:50px; background:#555; border-radius:50%; margin:10px auto;"></div>
+        <div id="yellow" style="width:50px; height:50px; background:#555; border-radius:50%; margin:10px auto;"></div>
+        <div id="green" style="width:50px; height:50px; background:#555; border-radius:50%; margin:10px auto;"></div>
+    </div>
+
+    <!-- Graph -->
+    <h3>Traffic Density Graph</h3>
+    <div style="width:300px; height:150px; border:1px solid #000; margin:auto; display:flex; align-items:flex-end;">
+        <div id="bar" style="width:100%; background:green; height:10%;"></div>
+    </div>
+
+    <script>
+        function checkTraffic() {
+            let traffic = document.getElementById("traffic").value;
+            let resultText = "";
+            let barHeight = 10;
+
+            // Reset lights
+            document.getElementById("red").style.background = "#555";
+            document.getElementById("yellow").style.background = "#555";
+            document.getElementById("green").style.background = "#555";
+
+            if (traffic > 70) {
+                resultText = "HIGH TRAFFIC<br>Green Signal Time: 60 seconds";
+                document.getElementById("green").style.background = "green";
+                barHeight = 100;
+            } 
+            else if (traffic > 30) {
+                resultText = "MEDIUM TRAFFIC<br>Green Signal Time: 45 seconds";
+                document.getElementById("yellow").style.background = "yellow";
+                barHeight = 60;
+            } 
+            else {
+                resultText = "LOW TRAFFIC<br>Green Signal Time: 30 seconds";
+                document.getElementById("red").style.background = "red";
+                barHeight = 30;
+            }
+
+            document.getElementById("result").innerHTML = resultText;
+            document.getElementById("bar").style.height = barHeight + "%";
+        }
+    </script>
+
+</body>
+</html>
